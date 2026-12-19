@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Ниткография: превращает фото в схему из ниток и гвоздиков. Автоподбор цветов, трафареты и пошаговая сборка.">
+<title>Ниткография</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ниткография">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="v-projects">
+
+<header class="top" id="top">
+  <button id="btnHome" class="homebtn" aria-label="Все проекты">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <span>Проекты</span>
+  </button>
+  <button id="projName" class="pname" aria-label="Переименовать проект">Новый проект</button>
+  <button id="btnTips" class="ib" title="Подсказки" aria-label="Подсказки"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6M12 17v.01"/></svg></button>
+</header>
+
+<nav id="nav" aria-label="Шаги">
+  <button data-view="canvas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg><b>1</b><span>Холст</span></button>
+  <button data-view="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg><b>2</b><span>Картинка</span></button>
+  <button data-view="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="7" r="1.6"/><path d="M6 17C10 7 14 17 18 7"/></svg><b>3</b><span>Расчёт</span></button>
+  <button data-view="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><b>4</b><span>Подготовка</span></button>
+  <button data-view="stencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg><b>5</b><span>Трафареты</span></button>
+  <button data-view="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8M12 4v16"/></svg><b>6</b><span>Сборка</span></button>
+</nav>
+
+<button id="fabNext" class="fab" aria-label="Дальше" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+<main>
+
+  <!-- ГЛАВНОЕ МЕНЮ: ПРОЕКТЫ -->
+  <section id="v-projects" class="view on">
+    <div class="hero">
+      <img src="icons/icon.svg" alt="" width="44" height="44">
+      <div><h1>Ниткография</h1><p>Фото в картину из ниток и гвоздиков</p></div>
+    </div>
+    <button id="btnNewProject" class="primary wide">+ Новый проект</button>
+    <div class="homeacts">
+      <button id="btnQuick" class="ghost"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L15 9M14 4v3M12.5 5.5h3M19 10v3M17.5 11.5h3M8 4v2M7 5h2"/></svg><span>Быстрый старт</span></button>
+      <button id="btnComp" class="ghost"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="10" rx="1.5"/><rect x="12" y="4" width="9" height="6" rx="1.5"/><rect x="12" y="12" width="9" height="8" rx="1.5"/><rect x="3" y="16" width="7" height="4" rx="1.5"/></svg><span>Композиция</span></button>
+      <button id="btnImport" class="ghost"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8L12 3.5 16.5 8M5 20h14"/></svg><span>Открыть из файла</span></button>
+    </div>
+    <input id="fileQuick" type="file" accept="image/*" hidden>
+    <input id="fileImport" type="file" accept=".json,application/json" hidden>
+    <div id="exampleBox" class="examplebox" hidden></div>
+    <h2 class="sect" id="projHead">Мои проекты</h2>
+    <div id="projList" class="projlist"></div>
+    <p class="hint center" id="projStore"></p>
+    <div id="installBox" class="panel" hidden>
+      <h2>Установите приложение</h2>
+      <p id="installText" class="hint"></p>
+      <button id="btnInstall" class="primary" hidden>Установить на устройство</button>
+    </div>
+  </section>
+
+  <!-- 1. ХОЛСТ -->
+  <section id="v-canvas" class="view">
+    <div class="cols">
+      <div class="panel">
+        <h2>Форма холста</h2>
+        <div id="shapeGrid" class="shapes"></div>
+
+        <label class="field">
+          <span>Ширина, см</span>
+          <input id="inW" type="number" inputmode="decimal" min="10" max="200" step="1">
+        </label>
+        <div id="chipsW" class="chips"></div>
+
+        <div id="rowRatio">
+          <label class="field">
+            <span>Пропорции (высота ÷ ширина)</span>
+            <input id="inRatio" type="number" inputmode="decimal" min="0.2" max="7" step="0.05">
+          </label>
+          <div id="chipsRatio" class="chips"></div>
+        </div>
+
+        <p id="nInfo" class="hint note"></p>
+        <div class="field"><span>Основа из досок</span></div>
+        <div id="chipsBoards" class="chips"></div>
+        <p id="boardsInfo" class="hint note"></p>
+      </div>
+
+      <div class="panel preview">
+        <div id="canvasPreview" class="svgbox"></div>
+        <p id="canvasInfo" class="hint center"></p>
+        <p class="hint center">Сектора A, B, C, D идут по часовой стрелке, номера гвоздей в каждом секторе начинаются с 0.</p>
+      </div>
+    </div>
+    <div class="actions"><button class="primary" data-go="image">Дальше: картинка →</button></div>
+  </section>
+
+  <!-- 2. КАРТИНКА -->
+  <section id="v-image" class="view">
+    <input id="file" type="file" accept="image/*" hidden>
+    <div id="imgEmpty" class="empty">
+      <div class="dropbox" id="drop">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="20" r="3.2"/><path d="M6 33l10-9 8 7 6-5 12 10"/></svg>
+        <p>Выберите фото или перетащите его сюда</p>
+        <button id="btnPick" class="primary">Выбрать изображение</button>
+      </div>
+    </div>
+
+    <div id="imgEditor" class="cols" hidden>
+      <div class="panel preview">
+        <canvas id="edCanvas" class="stage" role="img" aria-label="Фото в рамке холста: двигайте пальцем, масштаб — двумя пальцами"></canvas>
+        <p class="hint center">Двигайте фото пальцем или мышью, масштаб — двумя пальцами или колесом.</p>
+        <div class="row center">
+          <button id="btnBg" class="ib" title="Убрать фон" aria-label="Убрать фон"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke-dasharray="2.5 3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c.7-3 3-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/></svg></button>
+          <button id="btnBrush" class="ib" title="Выделить важное: глаза, лицо" aria-label="Выделить важное"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 3.5l2 2L10 16l-3 1 1-3z"/><path d="M6 19c-1.5 0-2 1-2 2 1.5 0 3 0 3-2"/></svg></button>
+          <button id="btnBrushClear" class="ib" title="Сбросить выделение" aria-label="Сбросить выделение" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+          <button id="btnFramePortrait" class="ib" title="Авто-кадр: портрет" aria-label="Авто-кадр: портрет" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></button>
+          <button id="btnFrameAll" class="ib" title="Авто-кадр: весь объект" aria-label="Авто-кадр: весь объект" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+        <p id="frameHint" class="warn" hidden></p>
+        <p id="brushHint" class="hint center" hidden>Проведите пальцем по самому важному: глаза, лицо. Там нитки пойдут плотнее. Ещё раз нажмите кисть, чтобы вернуться к движению фото.</p>
+      </div>
+      <div class="panel">
+        <h2>Подгонка под холст</h2>
+        <label class="field"><span>Масштаб <b id="oZoom"></b></span><input id="sZoom" type="range" min="0.3" max="10" step="0.01"></label>
+        <div id="rowBg" hidden><label class="field"><span>Фон: чувствительность <b id="oBg"></b></span><input id="sBg" type="range" min="0" max="1" step="0.02"></label><button id="btnCut" class="ghost wide">Уточнить пальцем</button></div>
+        <label class="field"><span>Яркость <b id="oBright"></b></span><input id="sBright" type="range" min="-1" max="1" step="0.01"></label>
+        <label class="field"><span>Контраст <b id="oContrast"></b></span><input id="sContrast" type="range" min="0.3" max="4" step="0.01"></label>
+        <details class="more"><summary>Тонкая настройка</summary>
+        <label class="field"><span>Резкость деталей <b id="oSharp"></b></span><input id="sSharp" type="range" min="0" max="2.5" step="0.05"></label>
+        <label class="field" id="rowSat"><span>Насыщенность <b id="oSat"></b></span><input id="sSat" type="range" min="0" max="2.5" step="0.05"></label>
+        <label class="field"><span>Тон середины <b id="oGamma"></b></span><input id="sGamma" type="range" min="0.4" max="2.5" step="0.01"></label>
+        </details>
+        <div class="row">
+          <button id="btnAuto" class="ib" title="Авто-контраст" aria-label="Авто-контраст" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/></svg></button>
+          <button id="btnRot" class="ib" title="Повернуть" aria-label="Повернуть" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></svg></button>
+          <button id="btnFlip" class="ib" title="Отразить" aria-label="Отразить" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z"/></svg></button>
+          <button id="btnInv" class="ib" title="Негатив" aria-label="Негатив" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 4h4.5A3.5 3.5 0 0 1 20 7.5v9a3.5 3.5 0 0 1-3.5 3.5H12z" fill="currentColor"/></svg></button>
+        </div>
+        <button id="btnChange" class="ghost">Выбрать другое фото</button>
+        <p class="hint">Лицо должно занимать как можно больше места: мелкие детали нитками не передать.</p>
+      </div>
+    </div>
+    <div class="actions"><button class="primary" data-go="calc">Дальше: расчёт →</button></div>
+  </section>
+
+  <!-- 3. РАСЧЁТ -->
+  <section id="v-calc" class="view">
+    <div class="cols">
+      <div class="panel">
+        <h2>Нитки</h2>
+        <p class="hint">Остальное (шаг гвоздей, число нитей, метраж) приложение посчитает само.</p>
+        <div id="chipsThreads" class="chips big"></div>
+        <div class="field"><span>Плотность</span></div>
+        <div id="chipsDens" class="chips"></div>
+        <p id="densInfo" class="hint"></p>
+        <div id="baseRow" class="field"><span>Цвет основы</span></div>
+        <div id="chipsBase" class="chips"></div>
+        <div class="row">
+          <button id="btnCalc" class="primary">Рассчитать</button>
+          <button id="btnCancel" class="ghost" hidden>Остановить</button>
+        </div>
+        <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+        <p id="calcStatus" class="hint"></p>
+        <div id="palette" class="palette"></div>
+      </div>
+      <div class="panel preview">
+        <div class="stagewrap">
+          <canvas id="resCanvas" class="stage" role="img" aria-label="Результат: картина из ниток"></canvas>
+          <canvas id="srcCanvas" class="stage" hidden></canvas>
+        </div>
+        <div class="row center">
+          <button id="btnCompare" class="ib" title="Показать исходник" aria-label="Показать исходник" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+          <button id="btnSavePng" class="ib" title="Сохранить PNG" aria-label="Сохранить PNG" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 20h14"/></svg></button>
+        </div>
+        <div id="prevRow" class="prevrow" hidden>
+          <button id="btnPlay" class="ib" title="Показать, как проявляется картина" aria-label="Проиграть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></button>
+          <input id="sPrev" type="range" min="0" max="1000" value="1000" aria-label="Как проявляется картина">
+          <b id="oPrev">100%</b>
+        </div>
+        <div id="calcStats" class="stats"></div>
+      </div>
+    </div>
+    <div class="actions"><button class="primary" data-go="prep">Дальше: подготовка →</button></div>
+  </section>
+
+  <!-- 4. ПОДГОТОВКА -->
+  <section id="v-prep" class="view">
+    <div id="prepEmpty" class="empty">
+      <p>Сначала рассчитайте нитки на шаге «Расчёт».</p>
+      <button class="primary" data-go="calc">К расчёту</button>
+    </div>
+    <div id="prepMain" hidden>
+      <div class="panel" id="prepIntro"></div>
+      <div class="cols two">
+        <div class="panel" id="prepBuy"></div>
+        <div class="panel" id="prepSteps"></div>
+      </div>
+      <div class="panel" id="prepJoin"></div>
+    </div>
+    <div class="actions"><button class="primary" data-go="stencil">Дальше: трафареты →</button></div>
+  </section>
+
+  <!-- 5. ТРАФАРЕТЫ -->
+  <section id="v-stencil" class="view">
+    <div class="cols">
+      <div class="panel">
+        <h2>Трафареты для гвоздей</h2>
+        <p class="hint">PDF в масштабе 1:1. Листы перекрываются на 2 см и совмещаются по крестикам. Если холст большой — трафарет состоит из нескольких листов.</p>
+        <div class="seg" id="paperSeg">
+          <label><input type="radio" name="paper" value="A4" checked><span>Лист A4</span></label>
+          <label><input type="radio" name="paper" value="A3"><span>Лист A3</span></label>
+        </div>
+        <label class="check"><input type="checkbox" id="chkLabels" checked><span>Подписывать номера гвоздей (A0, A1, …)</span></label>
+        <div class="row">
+          <button id="btnStencilPdf" class="primary">Скачать трафареты (PDF)</button>
+        </div>
+        <div class="row">
+          <button id="btnStepsPdf" class="ghost">Скачать список шагов (PDF)</button>
+        </div>
+        <div id="sheetsBox" hidden><h3>Напечатано и приклеено</h3><div id="sheetsPrinted" class="chips"></div></div>
+        <p id="stencilWarn" class="warn" hidden></p>
+        <p id="stencilStatus" class="hint"></p>
+        <h3>Как пользоваться</h3>
+        <ol class="howto">
+          <li>Печатайте строго в масштабе 100 %, без «по размеру страницы». Линейка в нижнем углу каждого листа должна быть ровно 10 см.</li>
+          <li>Сложите листы по крестикам и закрепите на основе (скотч, малярная лента).</li>
+          <li>Забейте гвоздики в отмеченные точки, держа каждый на одну и ту же высоту. Затем аккуратно снимите бумагу.</li>
+        </ol>
+      </div>
+      <div class="panel preview">
+        <div id="stencilMap" class="svgbox"></div>
+        <div id="boardSeg" class="chips" hidden></div>
+        <p id="stencilInfo" class="hint center"></p>
+      </div>
+    </div>
+    <div class="actions"><button class="primary" data-go="build">Дальше: сборка →</button></div>
+  </section>
+
+</main>
+
+<!-- ОКНО СБОРКИ: отдельный полноэкранный режим, всё внимание стенду -->
+<div id="stand" class="stand" hidden>
+  <div class="stand-top">
+    <button id="stHome" class="stbtn icon" title="Главное меню" aria-label="В главное меню">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+      </button>
+    <div class="stcenter"><b id="stTitle">Шаг 1</b><small id="stSub"></small></div>
+    <button id="btnLost" class="stbtn icon" aria-label="Нитка порвалась или потерялся">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>
+    </button>
+    <button id="btnMore" class="stbtn icon" aria-label="Ещё">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+    </button>
+  </div>
+
+  <div class="stand-board" id="standBoard">
+    <div id="zoomBox" class="zoombox" role="img" aria-label="Стенд: текущая нитка между гвоздями"><canvas id="buildCanvas"></canvas><canvas id="buildOver"></canvas></div>
+    <div class="zbtns">
+      <button id="zFit" aria-label="Вся картина">⤢</button>
+      <button id="zFrom" aria-label="К гвоздю от">от</button>
+      <button id="zTo" aria-label="К гвоздю к">к</button>
+    </div>
+  </div>
+
+  <div class="stand-bottom">
+    <div id="buildNote" class="snote" hidden></div>
+    <div class="stthread"><span id="stDot" class="dot"></span><span id="stThread"></span>
+      <span class="tempo"><button id="btnTempo" class="tbtn" aria-label="Автопереход: запустить или остановить" title="Автопереход"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg></button><button id="btnTempoSet" class="tbtn tsec" aria-label="Настроить такт" title="Настроить такт"><span id="tempoVal">6 с</span></button></span></div>
+    <div class="stmove">
+      <button id="btnPrev" class="sbtn ghost" aria-label="Шаг назад">←</button>
+      <div class="smove"><b id="bigFrom">A0</b><i>→</i><b id="bigTo">C17</b></div>
+      <button id="btnNext" class="sbtn primary" aria-label="Готово, дальше">→</button>
+    </div>
+    <div class="sprog"><i id="stProg"></i></div>
+  </div>
+</div>
+
+<!-- универсальная шторка (меню сборки, схемы) -->
+<div id="comp" class="comp" role="dialog" aria-modal="true" aria-label="Композиция из панелей" hidden>
+  <div class="cuthead">
+    <button id="compBack" class="ib" aria-label="Назад"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <b id="compTitle">Композиция из панелей</b>
+    <button id="compOk" class="primary sm" hidden>Создать</button>
+  </div>
+  <div id="compBody" class="compbody"></div>
+</div>
+<div id="cutter" class="cutter" role="dialog" aria-modal="true" aria-label="Вырезка фона" hidden>
+  <div class="cuthead">
+    <button id="cutClose" class="ib" aria-label="Закрыть без сохранения"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <b>Вырезка фона</b>
+    <button id="cutOk" class="primary sm">Готово</button>
+  </div>
+  <div class="cutstage" id="cutStage"><canvas id="cutCanvas"></canvas><div id="cutBusy" class="cutbusy" hidden>Считаю…</div></div>
+  <p id="cutHint" class="hint cuthint">Проведите зелёным по тому, что должно остаться, красным по тому, что убрать. Мазки можно делать грубо: приложение само найдёт границу.</p>
+  <div class="cutbar">
+    <div class="cuttools">
+      <button id="cutKeep" class="ctool keep on" aria-pressed="true"><i></i>Оставить</button>
+      <button id="cutDrop" class="ctool drop" aria-pressed="false"><i></i>Убрать</button>
+      <button id="cutUndo" class="ib" aria-label="Отменить мазок" title="Отменить мазок"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -5)"/></svg></button>
+      <button id="cutClear" class="ib" aria-label="Стереть все мазки" title="Стереть все мазки"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+    </div>
+    <label class="cutsize"><span>Кисть</span><input id="cutSize" type="range" min="10" max="60" value="26"></label>
+  </div>
+</div>
+<div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Свой контур" hidden>
+  <div class="dpanel">
+    <div class="dhead"><b>Свой контур</b><button id="drClose" class="ib" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="hint" id="drHint">Нарисуйте контур одним движением пальца или мыши. Линия замкнётся и сгладится сама. Лучше рисовать крупно, без мелких зубцов.</p>
+    <div class="dbox"><canvas id="drCanvas" width="640" height="640"></canvas></div>
+    <div class="row drrow">
+      <button id="drClear" class="ghost">Стереть</button>
+      <button id="drSvg" class="ghost">Загрузить SVG</button>
+      <button id="drOk" class="primary" disabled>Готово</button>
+    </div>
+    <input id="drFile" type="file" accept=".svg,image/svg+xml" hidden>
+  </div>
+</div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheetbox">
+    <div class="sheethead"><b id="sheetTitle"></b><button id="sheetClose" class="ib" title="Закрыть" aria-label="Закрыть" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- шторка «нитка порвалась» -->
+<div id="catch" class="sheet catchsheet" role="dialog" aria-modal="true" aria-label="Поймать нитку" hidden>
+  <div class="sheetbox">
+    <div class="sheethead"><b>Нитка порвалась или потерялся?</b><button id="catchClose" class="ib" title="Закрыть" aria-label="Закрыть" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <div id="catchBody">
+      <p class="hint tight">Укажите гвоздь, где висит конец нитки.</p>
+      <div class="seg4" id="catchSectors"></div>
+      <div class="row">
+        <input id="catchNum" type="number" inputmode="numeric" min="0" placeholder="Номер в секторе">
+        <button id="catchPick" class="ib" title="Указать на картинке" aria-label="Указать на картинке" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button>
+      </div>
+      <div id="catchThreads" class="chips"></div>
+      <div id="catchRes"></div>
+    </div>
+    <div id="catchPickMsg" class="pickmsg" hidden><span>Коснитесь гвоздя на картинке</span><button id="catchPickCancel" class="ghost sm">Отмена</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
